@@ -24,6 +24,30 @@
           "value": "这一猜想询问，限制每个三度顶点的三度邻点数，是否足以保证把顶点分为两个独立集和一个点对距离至少为三的颜色类。论文定理 3 在附加条件 $g_3(G)=3$ 下给出这种染色。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree three and two degree-three neighbors are permitted endpoints. Leaves and disconnected components are included, color classes may be empty, and distance exactly two fails the bound for label 2.",
+        "correspondence": {
+          "conclusion": "There exists a (1,1,2)-packing coloring, so the first two color classes are independent and same-label pairs in the third class have distance greater than two.",
+          "correspondence": "The universal over finite vertex types and their simple graphs applies the two premises to the graph and returns the existence of a labeling with exactly the source pairwise constraints.",
+          "definitions": "A subcubic graph has pointwise degree at most three. Saturation counts adjacent degree-three vertices at each degree-three vertex. Packing colors are indexed classes governed by strict extended graph distance.",
+          "hypotheses": "The graph is finite, simple and undirected, with maximum degree at most three and at most two degree-three neighbors at each degree-three vertex.",
+          "reviewer": "site-review-PKJmWf4NJbVuOb0WA2WVO9bhsj95eUeys8s17NOJrXs",
+          "scope": "The numbered sentence is universal over the stated graph class. The g₃(G) regimes in Table 1, the preceding paragraph and Theorem 3 are separately located source passages.",
+          "source_statement": "Review the exact numbered sentence of Conjecture 3 on page 27 together with the graph and S-packing definitions in Section 1 on page 2."
+        },
+        "dependencies": "The mathematical scope comes from pages 2 and 27. Target.lean imports Mathlib.Combinatorics.SimpleGraph.Metric for the simple graph setting and extended graph distance. The fixed TrureTuring result is a separate solution reference.",
+        "domains": "Use a finite vertex type with decidable equality and a SimpleGraph with decidable adjacency. Fin 3 indexes three distinct color labels, and ℕ∞ represents extended distance.",
+        "evidence": {
+          "audit_sha256": "0758e97e3583a7d3bf45b629b76b2989c9a03d50d3bdb96b61d46827584e6078",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0804e67becbbaa86851df18d3c17945f0441bdca855342ceff141a1ebd5a991f"
+        },
+        "nonvacuity": "A three-vertex path meets the graph premises and has a coloring with two independent classes. The archived Fin 7 counterexample meets the same graph premises and is the witness in the pinned refutation.",
+        "preparer": "site-publication-655b2abcfbe9f0950a1fa46075f1fed0d6a6e87a",
+        "reviewer": "site-review-PKJmWf4NJbVuOb0WA2WVO9bhsj95eUeys8s17NOJrXs",
+        "source_sha256": "63bd272d12b161637718fa730ea5e104a6f1e59e2c2af52c09a345276feabd68",
+        "target_digest": "f02a1a749426bf0d4983665e600b8f49ea9a954e264f87f48a8d3e4691fd0d35"
+      },
       "source": {
         "authors": [
           "Ayman El Zein",
@@ -35,7 +59,7 @@
         "revision": "655b2abcfbe9f0950a1fa46075f1fed0d6a6e87a",
         "sha256": "63bd272d12b161637718fa730ea5e104a6f1e59e2c2af52c09a345276feabd68"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f02a1a749426bf0d4983665e600b8f49ea9a954e264f87f48a8d3e4691fd0d35"
     }
   }
