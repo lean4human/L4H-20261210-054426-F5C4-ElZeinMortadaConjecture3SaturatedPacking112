@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-054426-F5C4-ElZeinMortadaConjecture3SaturatedPacking112",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Every finite $2$-saturated subcubic graph admits a $(1,1,2)$-packing coloring.",
+          "title": "El Zein–Mortada Conjecture 3 on (1,1,2)-packing coloring",
+          "value": "The conjecture asks whether a bound on the number of degree-$3$ neighbors guarantees two independent sets and a third color class with pairwise distance at least three. Theorem 3 of the paper establishes the coloring under the additional condition $g_3(G)=3$."
+        },
+        "zh": {
+          "statement": "每个有限的 $2$-饱和次三次图都存在 $(1,1,2)$-填充染色。",
+          "title": "El Zein–Mortada 关于 (1,1,2)-填充染色的猜想 3",
+          "value": "这一猜想询问，限制每个三度顶点的三度邻点数，是否足以保证把顶点分为两个独立集和一个点对距离至少为三的颜色类。论文定理 3 在附加条件 $g_3(G)=3$ 下给出这种染色。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ayman El Zein",
+          "Maidoun Mortada"
+        ],
+        "locator": "§5, “Sharpness of the Results and Open Problems,” Conjecture 3, p. 27 (PDF p. 27).",
+        "path": "README.md",
+        "prior_credit": "Ayman El Zein and Maidoun Mortada posed Conjecture 3 in the cited preprint. The pinned TrureTuring declaration refutes the universal statement as printed using the connected seven-vertex graph with graph6 encoding FhcYG.",
+        "revision": "655b2abcfbe9f0950a1fa46075f1fed0d6a6e87a",
+        "sha256": "63bd272d12b161637718fa730ea5e104a6f1e59e2c2af52c09a345276feabd68"
+      },
+      "state": "preparing",
+      "target_digest": "f02a1a749426bf0d4983665e600b8f49ea9a954e264f87f48a8d3e4691fd0d35"
+    }
+  }
 }
