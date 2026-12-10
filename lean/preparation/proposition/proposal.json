@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Every finite $2$-saturated subcubic graph admits a $(1,1,2)$-packing coloring.",
+      "id": "universal-conjecture",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],\n    ElZeinMortadaC3.Subcubic G → ElZeinMortadaC3.Saturated 2 G →\n    ElZeinMortadaC3.IsPacking112 G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Graphs are simple and undirected. A graph is subcubic if each vertex has degree at most $3$.",
+      "id": "graph-domain-and-degree",
+      "lean_fragment": "def ElZeinMortadaC3.Subcubic {V : Type} [Fintype V] (G : SimpleGraph V)\n    [DecidableRel G.Adj] : Prop :=\n  ∀ v, G.degree v ≤ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is $2$-saturated if each vertex of degree $3$ has at most two neighbors of degree $3$.",
+      "id": "saturation-two",
+      "lean_fragment": "def ElZeinMortadaC3.Saturated {V : Type} [Fintype V] [DecidableEq V]\n    (k : ℕ) (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=\n  ∀ v, G.degree v = 3 →\n    ((G.neighborFinset v).filter (fun u => G.degree u = 3)).card ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $(1,1,2)$-packing coloring assigns each vertex to one of three classes, which may be empty.",
+      "id": "three-color-classes",
+      "lean_fragment": "def ElZeinMortadaC3.IsPacking112 {V : Type} (G : SimpleGraph V) : Prop :=\n  ∃ c : V → Fin 3, ∀ u v, u ≠ v → c u = c v →\n    if c u = 2 then (2 : ℕ∞) < G.edist u v else (1 : ℕ∞) < G.edist u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first two classes are independent sets. Distinct vertices in the third class must have graph distance greater than $2$.",
+      "id": "strict-same-class-distance",
+      "lean_fragment": "  ∃ c : V → Fin 3, ∀ u v, u ≠ v → c u = c v →\n    if c u = 2 then (2 : ℕ∞) < G.edist u v else (1 : ℕ∞) < G.edist u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Vertices in different connected components have distance $\\infty$.",
+      "id": "distance-between-components",
+      "lean_fragment": "  ∃ c : V → Fin 3, ∀ u v, u ≠ v → c u = c v →\n    if c u = 2 then (2 : ℕ∞) < G.edist u v else (1 : ℕ∞) < G.edist u v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-655b2abcfbe9f0950a1fa46075f1fed0d6a6e87a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the full numbered conjecture over finite simple graphs using a total labeling by three colors and strict extended-distance bounds 1, 1, and 2.",
+      "credit": "Ayman El Zein and Maidoun Mortada pose Conjecture 3 in arXiv:2603.25113v1, Section 5, page 27. The pinned TrureTuring result is credited for the formal refutation of that statement.",
+      "motivation": "The conjecture asks how far sparsity among degree-three vertices constrains packing colorability. The authors use local girth to motivate the question and give Theorem 3 for the case written g₃(G) = 3.",
+      "statement": "Every finite $2$-saturated subcubic graph admits a $(1,1,2)$-packing coloring.",
+      "title": "El Zein–Mortada Conjecture 3 on (1,1,2)-packing coloring"
+    },
+    "zh": {
+      "contribution": "Lean 目标形式化编号猜想的全称范围。它用三个有区别的颜色标签覆盖所有顶点，并以扩展图距离表达三个颜色类各自的严格距离下界 1、1、2。",
+      "credit": "Ayman El Zein 与 Maidoun Mortada 在 arXiv:2603.25113v1 第 5 节第 27 页提出猜想 3。该命题的形式化否证归于所引固定版本的 TrureTuring 声明。",
+      "motivation": "这个猜想考察限制三度顶点之间的邻接能否保证填充染色。作者从局部围长出发提出问题，论文定理 3 处理写作 g₃(G) = 3 的情形。",
+      "statement": "每个有限的 $2$-饱和次三次图都存在 $(1,1,2)$-填充染色。",
+      "title": "El Zein–Mortada 关于 (1,1,2)-填充染色的猜想 3"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-054426-F5C4-ElZeinMortadaConjecture3SaturatedPacking112",
+  "review_scope": {
+    "boundary_cases": "Degree three and two degree-three neighbors are permitted endpoints. Leaves and disconnected components are included, color classes may be empty, and distance exactly two fails the bound for label 2.",
+    "correspondence": {
+      "conclusion": "There exists a (1,1,2)-packing coloring, so the first two color classes are independent and same-label pairs in the third class have distance greater than two.",
+      "correspondence": "The universal over finite vertex types and their simple graphs applies the two premises to the graph and returns the existence of a labeling with exactly the source pairwise constraints.",
+      "definitions": "A subcubic graph has pointwise degree at most three. Saturation counts adjacent degree-three vertices at each degree-three vertex. Packing colors are indexed classes governed by strict extended graph distance.",
+      "hypotheses": "The graph is finite, simple and undirected, with maximum degree at most three and at most two degree-three neighbors at each degree-three vertex.",
+      "reviewer": "site-review-PKJmWf4NJbVuOb0WA2WVO9bhsj95eUeys8s17NOJrXs",
+      "scope": "The numbered sentence is universal over the stated graph class. The g₃(G) regimes in Table 1, the preceding paragraph and Theorem 3 are separately located source passages.",
+      "source_statement": "Review the exact numbered sentence of Conjecture 3 on page 27 together with the graph and S-packing definitions in Section 1 on page 2."
+    },
+    "dependencies": "The mathematical scope comes from pages 2 and 27. Target.lean imports Mathlib.Combinatorics.SimpleGraph.Metric for the simple graph setting and extended graph distance. The fixed TrureTuring result is a separate solution reference.",
+    "domains": "Use a finite vertex type with decidable equality and a SimpleGraph with decidable adjacency. Fin 3 indexes three distinct color labels, and ℕ∞ represents extended distance.",
+    "nonvacuity": "A three-vertex path meets the graph premises and has a coloring with two independent classes. The archived Fin 7 counterexample meets the same graph premises and is the witness in the pinned refutation.",
+    "preparer": "site-publication-655b2abcfbe9f0950a1fa46075f1fed0d6a6e87a",
+    "reviewer": "site-review-PKJmWf4NJbVuOb0WA2WVO9bhsj95eUeys8s17NOJrXs",
+    "source_sha256": "63bd272d12b161637718fa730ea5e104a6f1e59e2c2af52c09a345276feabd68",
+    "target_digest": "f02a1a749426bf0d4983665e600b8f49ea9a954e264f87f48a8d3e4691fd0d35"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ayman El Zein",
+      "Maidoun Mortada"
+    ],
+    "locator": "§5, “Sharpness of the Results and Open Problems,” Conjecture 3, p. 27 (PDF p. 27).",
+    "path": "README.md",
+    "prior_credit": "Ayman El Zein and Maidoun Mortada posed Conjecture 3 in the cited preprint. The pinned TrureTuring declaration refutes the universal statement as printed using the connected seven-vertex graph with graph6 encoding FhcYG.",
+    "revision": "655b2abcfbe9f0950a1fa46075f1fed0d6a6e87a",
+    "sha256": "63bd272d12b161637718fa730ea5e104a6f1e59e2c2af52c09a345276feabd68"
+  },
+  "source_digest": "63bd272d12b161637718fa730ea5e104a6f1e59e2c2af52c09a345276feabd68",
+  "sources": {
+    "README.md": {
+      "sha256": "63bd272d12b161637718fa730ea5e104a6f1e59e2c2af52c09a345276feabd68"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Metric\n\ndef ElZeinMortadaC3.Subcubic {V : Type} [Fintype V] (G : SimpleGraph V)\n    [DecidableRel G.Adj] : Prop :=\n  ∀ v, G.degree v ≤ 3\n\ndef ElZeinMortadaC3.Saturated {V : Type} [Fintype V] [DecidableEq V]\n    (k : ℕ) (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=\n  ∀ v, G.degree v = 3 →\n    ((G.neighborFinset v).filter (fun u => G.degree u = 3)).card ≤ k\n\ndef ElZeinMortadaC3.IsPacking112 {V : Type} (G : SimpleGraph V) : Prop :=\n  ∃ c : V → Fin 3, ∀ u v, u ≠ v → c u = c v →\n    if c u = 2 then (2 : ℕ∞) < G.edist u v else (1 : ℕ∞) < G.edist u v\n\n/-- El Zein and Mortada, arXiv:2603.25113v1, Conjecture 3, p. 27. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],\n    ElZeinMortadaC3.Subcubic G → ElZeinMortadaC3.Saturated 2 G →\n    ElZeinMortadaC3.IsPacking112 G\n",
+    "state": "preparing",
+    "target_digest": "f02a1a749426bf0d4983665e600b8f49ea9a954e264f87f48a8d3e4691fd0d35"
+  },
+  "target_id": "proposition"
+}

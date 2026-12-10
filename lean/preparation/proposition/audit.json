@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The graph may be disconnected or empty. A finite graph can be represented using a finite vertex type with decidable equality and adjacency.",
+      "clause": "universal-conjecture",
+      "conclusion": "The conclusion of the implication is existence of a (1,1,2)-packing coloring on that graph, retaining the paper’s positive conjecture.",
+      "definitions": "The frozen target refers to the named degree bound, saturation constraint, and packing predicate, each with the definition on the referenced graph.",
+      "dependencies": "Section 1, page 2 supplies the graph and packing conventions, and the frozen target imports the Mathlib simple graph metric.",
+      "hypotheses": "For any finite simple undirected graph, the degree bound and the fixed saturation index 2 are the two premises of the implication.",
+      "nonvacuity": "The path on three vertices satisfies both premises and can be colored with the two independent classes.",
+      "quantifiers": "The outer universal binds the finite vertex type and every graph on it, with finiteness and decidability supplied by instances.",
+      "scope_and_credit": "The exact scope is the numbered Conjecture 3 on page 27 by Ayman El Zein and Maidoun Mortada. Its preceding paragraph and Table 1 discuss local girth.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vertices of degree zero, one, two, and three satisfy the bound. The vertexwise form also covers an empty vertex type.",
+      "clause": "graph-domain-and-degree",
+      "conclusion": "Every vertex must have degree at most three for the graph to satisfy the predicate used in the coloring implication.",
+      "definitions": "Mathlib SimpleGraph has symmetric, irreflexive adjacency. Its degree counts neighbors, so the pointwise degree bound expresses maximum degree at most three.",
+      "dependencies": "Section 1, page 2 defines the finite simple undirected graph setting and subcubic graphs. Lean uses SimpleGraph.degree.",
+      "hypotheses": "The statement uses the degree bound as a premise for the chosen simple graph. Fintype and decidable adjacency support degree computation.",
+      "nonvacuity": "The four-vertex star has a center of degree exactly three and three leaves, so the inclusive degree bound has examples at its endpoint.",
+      "quantifiers": "The definition universally quantifies over the vertices of the graph. The target also quantifies over the finite graph itself.",
+      "scope_and_credit": "The graph domain and degree bound are from El Zein and Mortada’s definitions and apply throughout their numbered Conjecture 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex of degree three can have a neighbor of degree one. The count is zero at the center of a star with three leaves.",
+      "clause": "saturation-two",
+      "conclusion": "The cardinality bound is inclusive, so a degree-three vertex with exactly two degree-three neighbors is permitted.",
+      "definitions": "The filtered neighbor finset collects precisely the adjacent degree-three vertices. Its cardinality is compared with k, instantiated to 2 in the target.",
+      "dependencies": "Page 2 and the abstract define saturation by counting degree-three neighbors. The Lean calculation uses neighborFinset, filter, and card.",
+      "hypotheses": "The target assumes subcubicity separately and applies the saturation implication at each vertex with degree equal to three.",
+      "nonvacuity": "The degree-three neighbor condition is exercised by the center of the four-vertex star, where its filtered neighbor set is empty.",
+      "quantifiers": "For each vertex v of degree three, the condition bounds the number of its neighbors u whose degree is also three.",
+      "scope_and_credit": "This adopts the authors’ primary definition. The adjacent sentence about degree-two neighbors has a discrepancy when a degree-three vertex has leaf neighbors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A label can be unused. A graph on a single vertex can use any one label, and the empty graph admits the empty coloring function.",
+      "clause": "three-color-classes",
+      "conclusion": "The preimages of the three labels give disjoint classes covering the vertex set, and those classes determine a total coloring in return.",
+      "definitions": "The labels of Fin 3 are 0, 1, and 2. The first two labels are distinct even though they have the same distance threshold.",
+      "dependencies": "The partition description on page 2 and the distinct labels 1a and 1b on page 12 establish the class indexing.",
+      "hypotheses": "The graph satisfies subcubicity and 2-saturation. The label assignment has the pairwise separation conditions specified in IsPacking112.",
+      "nonvacuity": "A two-vertex edge can place its endpoints in the two different distance-one classes while leaving the distance-two class empty.",
+      "quantifiers": "For each graph in the conjecture domain, there must exist one total coloring function assigning a label to every vertex.",
+      "scope_and_credit": "This is the S-packing coloring of El Zein and Mortada for S equal to (1,1,2), using their vertex-label convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs at distance one are excluded from all shared labels. Distance exactly two is allowed in labels 0 and 1 and excluded from label 2.",
+      "clause": "strict-same-class-distance",
+      "conclusion": "Each of the labels 0 and 1 determines an independent set. For label 2 each same-label pair must have distance at least three or infinite distance.",
+      "definitions": "For distinct vertices, extended graph distance greater than one expresses absence of an edge. Label 2 receives the strict bound greater than two.",
+      "dependencies": "The strict inequality distG(u,v) > si in the paper on page 2 corresponds to the comparisons with SimpleGraph.edist in Lean.",
+      "hypotheses": "The graph carries the two graph hypotheses of the conjecture, and a pair is tested when distinct vertices share the chosen color.",
+      "nonvacuity": "The three-vertex path has endpoints at distance exactly two, so assigning both endpoints to a distance-one class illustrates the distinct thresholds.",
+      "quantifiers": "The inner universal ranges over all distinct vertex pairs with equal labels. Both conditions are explicit implication premises.",
+      "scope_and_credit": "This is the within-class constraint in the authors’ Conjecture 3 and uses ambient graph distance, which can pass through vertices of other colors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair inside one component has finite distance and is tested against its class bound. Distinct isolated vertices have infinite distance.",
+      "clause": "distance-between-components",
+      "conclusion": "Infinite distance satisfies both strict finite lower bounds in the target, allowing the same color labels to be reused across components.",
+      "definitions": "SimpleGraph.edist takes values in extended natural numbers. Unreachable pairs have its top value, representing infinite distance.",
+      "dependencies": "Page 2 supplies the unrestricted finite graph setting and strict distances. Mathlib extended graph distance supplies the unreachable-pair convention.",
+      "hypotheses": "The source graph domain allows disconnected graphs. Membership in different components gives precisely the unreachable case relevant here.",
+      "nonvacuity": "Two isolated vertices give a disconnected finite subcubic and 2-saturated graph in which both can receive label 2.",
+      "quantifiers": "The same universal pairwise condition applies when distinct vertices of the same color lie in different connected components.",
+      "scope_and_credit": "The frozen manuscript makes the distance convention explicit for the authors’ graph domain, and the coloring condition decomposes over components.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0804e67becbbaa86851df18d3c17945f0441bdca855342ceff141a1ebd5a991f",
+  "repository": "lean4human/L4H-20261210-054426-F5C4-ElZeinMortadaConjecture3SaturatedPacking112",
+  "reviewer_operation": "site-review-PKJmWf4NJbVuOb0WA2WVO9bhsj95eUeys8s17NOJrXs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review accounts for the entire numbered Conjecture 3 on page 27 and the definitions on page 2. The frozen manuscript and Target.lean bind every finite simple undirected graph, assume subcubicity and 2-saturation, and ask for one total three-label coloring with exactly the paper’s strict same-class distance bounds for distinct vertices. Repeated entries of 1 give distinct labels, empty classes are allowed, and extended distance handles disconnected components. The paper presents Theorem 3 for the separate g₃(G) = 3 case and the Table 1 entry gives a local-girth range. The reviewed target follows the scope of the numbered sentence. The positive conjecture belongs to the paper authors, and its negation is the solution direction of the pinned TrureTuring declaration.",
+  "source_digest": "63bd272d12b161637718fa730ea5e104a6f1e59e2c2af52c09a345276feabd68",
+  "target_id": "proposition"
+}
